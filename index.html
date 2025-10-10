@@ -1,11 +1,44 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+        (function () {
+        "use strict";
+        var oldLog = console.log; // Store the original console.log function
+        var outputDiv = document.getElementById("console-output");
+
+        console.log = function (message) {
+            // Call the original console.log to still output to the browser console
+            oldLog.apply(console, arguments);
+
+            // Append the message to the HTML element
+            if (outputDiv) {
+                var p = document.createElement("p");
+                p.textContent = message;
+                outputDiv.appendChild(p);
+            }
+        };
+
+        // You can extend this to other console methods like console.warn, console.error, etc.
+        // For example:
+        // var oldWarn = console.warn;
+        // console.warn = function (message) {
+        //     oldWarn.apply(console, arguments);
+        //     if (outputDiv) {
+        //         var p = document.createElement("p");
+        //         p.textContent = "WARNING: " + message;
+        //         p.style.color = "orange";
+        //         outputDiv.appendChild(p);
+        //     }
+        // };
+    })();
+  </script>
     <meta charset="utf-8" />
     <title>CheerpJ test</title>
     <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
   </head>
   <body>
+    <div id="console-output"></div>
     <script>
       (async function () {
         await cheerpjInit();
